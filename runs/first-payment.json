@@ -1,0 +1,20 @@
+{
+    "decline_summary": [],
+    "payment_id": "0x8180e38f12fd12ba1c308eeb1872052fb728b97d6568b4a43abb8eb689a4b300",
+    "quote_id": "0xe66ef061eb407e796ed25f7df0e87e6240ee2f086a091e4011edcd364b6a7f3b",
+    "requested_count": 1,
+    "status": "finalizing",
+    "transactions": {
+        "deposit": {
+            "block_number": 340539139,
+            "chain_id": "eip155:421614",
+            "transaction_hash": "0x878071147c0749cde7110125c426400ed13fe060a32edef9e0434f93f22107fa"
+        },
+        "fulfillment": {
+            "block_number": 44823757,
+            "chain_id": "eip155:11142220",
+            "transaction_hash": "0xe57af8e0ce2c0f2e90bef6bd19d69ad3ddc2a7d95a409d0fe7a689f24cefb056"
+        }
+    },
+    "updated_at": "2026-12-24T10:22:25.415308Z"
+}
