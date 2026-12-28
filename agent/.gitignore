@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Spend guard ledger: local record of what the agent has spent
+.spend-ledger.json

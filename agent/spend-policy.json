@@ -1,0 +1,9 @@
+{
+  "allowedMerchants": ["http://localhost:4030"],
+  "sourceAsset": {
+    "network": "eip155:84532",
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+  },
+  "maxPerPurchase": "100000",
+  "dailyBudget": "120000"
+}
