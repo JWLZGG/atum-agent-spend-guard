@@ -6,7 +6,8 @@
   "scripts": {
     "pay": "tsx --env-file=.env src/pay.ts",
     "status": "tsx --env-file=.env src/status.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "pay:ci": "tsx src/pay.ts"
   },
   "dependencies": {
     "@atumlabs/payment-gateway-client": "8.0.0"

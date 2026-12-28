@@ -1,0 +1,49 @@
+# Once a night, one real 0.01 USDC payment on Atum's testnet
+# (Arbitrum Sepolia -> Celo Sepolia), to prove the integration still works.
+name: Nightly testnet payment
+
+on:
+  schedule:
+    - cron: "17 19 * * *" # 19:17 UTC = early morning in Melbourne
+  workflow_dispatch: # adds a "Run workflow" button, so you can run it by hand
+
+concurrency:
+  group: nightly-testnet
+  cancel-in-progress: false # never cancel a payment midway
+
+jobs:
+  pay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (same pin as Atum-Labs/examples)
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+
+      - run: npm ci
+
+      - name: Send one testnet payment
+        env:
+          PRIVATE_KEY: ${{ secrets.TESTNET_PRIVATE_KEY }}
+          SENDER: ${{ secrets.TESTNET_ADDRESS }}
+          RECEIVER: ${{ secrets.TESTNET_ADDRESS }}
+          WAIT_MS: "600000" # watch for up to 10 minutes
+        # Exit 0 = completed. Exit 5 = paid on chain, still finalizing (destination-chain
+        # finality can take 30+ minutes), which still proves the integration works.
+        # Anything else fails the run.
+        run: |
+          set +e
+          npm run pay:ci
+          code=$?
+          if [ "$code" -eq 0 ] || [ "$code" -eq 5 ]; then exit 0; fi
+          exit "$code"
+
+      - name: Keep the payment record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-payment-${{ github.run_id }}
+          path: runs/
+          if-no-files-found: ignore

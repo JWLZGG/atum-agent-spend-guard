@@ -1,0 +1,33 @@
+# Runs on every push and pull request. No secrets, no money: stub mode only.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (same pin as Atum-Labs/examples)
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+
+      # The TypeScript payment script (Phase 2): does it still compile?
+      - name: Typecheck payment script
+        run: |
+          npm ci
+          npm run typecheck
+
+      # The guarded agent (Phase 3): Atum's 22 tests plus the 7 spend-guard tests.
+      # The test script runs everything in one process (--test-isolation=none): the
+      # default mode intermittently crashed purchase.test.ts with "Unable to deserialize
+      # cloned data" (seen on Node 22; see FRICTION_LOG.md).
+      - name: Test spend-guarded agent
+        working-directory: agent
+        run: |
+          npm ci
+          npm test
