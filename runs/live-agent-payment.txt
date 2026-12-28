@@ -1,0 +1,29 @@
+
+> mpp-make-payments@0.1.0 pay
+> tsx src/client.ts
+
+
+⚡  ATUM · MPP payer
+Trusting the corridors vouched for by Atum's production gateways.
+🛡️   Spend guard on: max 100000 per purchase, 120000 per day (atomic units), 1 allowed merchant(s).
+🎯  Purchase order_e90e28f2015d822df229
+📡  Requesting resource: http://localhost:4030/paid/order_e90e28f2015d822df229
+🛡️   Spend guard passed: up to 51500; 0 already spent today.
+✅  Source token already approved.
+  ✅  Payment settled.
+   Destination  eip155:11142220 — arrived
+   destination payout: 0x18737c8b699be9a9deafdc4c2bd70e793895e65e5584caba1fa9dd9fd4a08361 (eip155:11142220)
+    payout on chain, not yet final (finalizing)
+Status: 200
+Payment-Receipt header: present
+{
+  "status": "fulfilled",
+  "message": "Payment received. Report delivered.",
+  "report": {
+    "id": "rpt_acme_q3_2026",
+    "title": "ACME Q3 treasury operations brief",
+    "format": "application/pdf",
+    "pages": 14,
+    "url": "/reports/rpt_acme_q3_2026"
+  }
+}
